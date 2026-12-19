@@ -1,5 +1,8 @@
 # IT 120 Final Project: Dockerized Task Management System
 
+**Group Members:** Vic Angelo R. Ganapin & Chris Ryan P. Torregosa  
+**Course:** IT 120 – Integrative Programming and Technologies 2 (1st Semester, 2026–2027)
+
 A web-based **Task Management System** built with **Django (Python)** and **MySQL 8.4**, containerized and orchestrated using **Docker** and **Docker Compose**.
 
 ## Features
