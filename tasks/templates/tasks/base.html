@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT 120 - Task Management System</title>
+    <style>
+        :root {
+            --bg-page: #f5f5f7;
+            --bg-card: #ffffff;
+            --text-main: #111111;
+            --text-muted: #666666;
+            --border-color: #e0e0e0;
+            --accent-black: #18181b;
+            --accent-gray: #3f3f46;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+        /* Minimalist Top Navbar */
+        .navbar {
+            background-color: var(--accent-black);
+            color: #ffffff;
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #27272a;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar-brand {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: -0.02em;
+        }
+        .navbar-text {
+            color: #a1a1aa;
+            font-size: 0.85rem;
+        }
+        /* Summary Stat Cards */
+        .row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.75rem;
+        }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.25rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+        .text-center { text-align: center; }
+        .card h6 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 0.35rem;
+        }
+        .card h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        /* Toolbar & Buttons */
+        .d-flex { display: flex; }
+        .justify-content-between { justify-content: space-between; }
+        .justify-content-center { justify-content: center; }
+        .align-items-center { align-items: center; }
+        .mb-3 { margin-bottom: 1rem; }
+        .mt-3 { margin-top: 1rem; }
+        .p-0 { padding: 0; }
+        .p-4 { padding: 2rem; }
+        .btn {
+            display: inline-block;
+            padding: 0.45rem 0.9rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 6px;
+            border: 1px solid var(--accent-black);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .btn-sm { padding: 0.3rem 0.65rem; font-size: 0.8rem; }
+        .btn-primary, .btn-dark {
+            background-color: var(--accent-black);
+            color: #ffffff;
+        }
+        .btn-primary:hover, .btn-dark:hover {
+            background-color: var(--accent-gray);
+        }
+        .btn-outline-dark, .btn-outline-warning, .btn-outline-info, .btn-outline-success, .btn-outline-secondary, .btn-outline-primary {
+            background-color: #ffffff;
+            color: var(--text-main);
+            border-color: var(--border-color);
+        }
+        .btn-outline-dark:hover, .btn-outline-primary:hover, .btn-outline-secondary:hover {
+            background-color: #f4f4f5;
+            border-color: var(--accent-black);
+        }
+        .btn-warning, .btn-info, .btn-success {
+            background-color: #27272a;
+            color: #ffffff;
+            border-color: #27272a;
+        }
+        .btn-danger, .btn-outline-danger {
+            background-color: #ffffff;
+            color: #111111;
+            border-color: #a1a1aa;
+        }
+        .btn-danger {
+            background-color: #18181b;
+            color: #ffffff;
+        }
+        .btn-outline-danger:hover {
+            background-color: #18181b;
+            color: #ffffff;
+        }
+        /* Table */
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .table th, .table td {
+            padding: 0.9rem 1.25rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .table th {
+            background-color: #fafafa;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .table tr:last-child td { border-bottom: none; }
+        .table tr:hover td { background-color: #fafafa; }
+        .text-end { text-align: right; }
+        .text-muted { color: var(--text-muted); }
+        .small { font-size: 0.85rem; }
+        /* Monochrome Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 999px;
+            background-color: #f4f4f5;
+            color: #18181b;
+            border: 1px solid #d4d4d8;
+        }
+        .bg-danger { background-color: #18181b; color: #ffffff; border-color: #18181b; }
+        .bg-warning { background-color: #e4e4e7; color: #18181b; }
+        .bg-success { background-color: #27272a; color: #ffffff; border-color: #27272a; }
+        /* Forms */
+        .col-md-6, .col-md-5 { width: 100%; max-width: 480px; margin: 0 auto; }
+        form p { margin-bottom: 1rem; }
+        form label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+            color: var(--text-main);
+        }
+        .form-control, .form-select, input[type="text"], input[type="date"], textarea, select {
+            width: 100%;
+            padding: 0.55rem 0.75rem;
+            font-size: 0.9rem;
+            border: 1px solid #d4d4d8;
+            border-radius: 6px;
+            background-color: #ffffff;
+            color: #111111;
+        }
+        .form-control:focus, .form-select:focus {
+            outline: none;
+            border-color: #18181b;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'task_list' %}">Task Management System</a>
+            <span class="navbar-text">IT 120 Final Project &bull; Dockerized</span>
+        </div>
+    </nav>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
